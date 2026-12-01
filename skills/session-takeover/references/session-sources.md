@@ -15,7 +15,8 @@ for an indexed session.
 3. **The input is a handoff file.** Read it, then resolve the session and
    revision it names. A handoff is a lead, not a state record.
 4. **The input is a label, not an id.** Check the `label` field of
-   `memex sessions`, then branch names, worktree directories, and recent commit
+   `memex sessions`, then branch names, worktree directories (beside the
+   primary clone and in `~/Developer/worktrees/`), and recent commit
    subjects; confirm a match by working directory and timestamp.
 
 ## memex
@@ -94,9 +95,10 @@ already claimed the target branch or worktree:
 
 1. **Concurrent writers:** apply the live-writer rule in `SKILL.md` Step 2,
    using the `lsof` command above.
-2. **Worktree leases:** treat sibling directories named `<repo>.wt-*` or
-   `<repo>.pool-*`, and every entry in `git worktree list`, as owned until shown
-   dead.
+2. **Worktree leases:** treat directories named `<repo>.wt-*` or
+   `<repo>.pool-*`, whether beside the primary clone or in
+   `~/Developer/worktrees/`, and every entry in `git worktree list`, as owned
+   until shown dead.
 3. **Admission:** follow `shared-change-framework/SKILL.md` section 4 for branch
    reuse or creation. Claim the worktree with a single `git worktree add`; if it
    fails because the branch is checked out or the directory exists, halt and
