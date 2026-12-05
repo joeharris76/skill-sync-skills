@@ -1,0 +1,20 @@
+{
+  "acceptance": [
+    "grep -rn google-antigravity skills/shared-agent-execution finds nothing; antigravity-cli rows are unchanged.",
+    "Every role keeps at least one fallback on a provider other than its primary.",
+    "The repository's skill tests and evals pass; the PR merges and the deployment pin includes the change.",
+    "~/.agents/skills/shared-agent-execution reflects the change after skill-sync."
+  ],
+  "context": "Owner decisions 2026-12-05 (choice dialog): remove every google-antigravity model from the review chains, no replacement; stop Antigravity traffic now via the host deny-list and log out of the broker's google-antigravity account; remove it from the shared agent-execution skill tables too, leave antigravity-cli alone; omp 19 tool roster: pass --no-tools only when the pinned omp is 19.2.0 or later; read-range phantom line: fix in Theseus and file an upstream omp issue; release Theseus as 0.3.0 (owner chose the version), agent authorized to cut, publish and promote it; GPT-6.2 like for like (gpt-6.1-sol->gpt-6.2-sol, gpt-6-astra->gpt-6.2-astra, same efforts, keep gpt-6-luna), Terra stays out of the review chains until a review-eval baseline exists (OpenAI positions it away from complex coding; same Codex allowance so no fallback value; higher restriction-circumvention rate in its system card); a red bump run opens or updates one tracking issue and the catalog check names a removed provider; Theseus gets its own daily omp-pin-bump workflow; owner whole-diff review waived for these Theseus PRs: #140, the omp-19 fixes, the 0.3.0 release, the GPT-6.2 config, the tracker config, the catalog message, the bump workflow and the own pin bump. Bot SHIP, green required checks and (for workflow/policy/lock changes) an independent fresh-context agent review still apply.",
+  "description": "omp paused google-antigravity in 18.20.1 and removed it in 19.3.0 (Google may restrict accounts that use it outside its own apps). skills/shared-agent-execution/SKILL.md and references/external-harnesses.md still route roles and fallbacks to google-antigravity models. Owner decision 2026-12-05: remove google-antigravity entries; keep antigravity-cli entries, which use Google's own CLI.\nGuardrails: follow this repository's write, review and deployment-pin process; change only these model tables and any test fixtures that assert them; never git add -A; commit as Joe Harris; no session labels in durable artifacts.",
+  "sessions": [
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:1664b40daa5d617d981e9e8e",
+      "at": "2026-12-05T15:56:45Z",
+      "client": "omp-coding-agent",
+      "op": "create",
+      "op_id": "4a2032c653564640b71940fbebfe2689",
+      "session_id": "8c057821bc334d8597a3da7e1ccae8db"
+    }
+  ]
+}
