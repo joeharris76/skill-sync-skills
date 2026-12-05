@@ -228,10 +228,15 @@
       "title": "Stop the ablation reports from pooling results across harness and tracker versions unnoticed"
     },
     "agent-execution-drop-google-antigravity-20261205": {
-      "claim": null,
+      "claim": {
+        "expires_at": "2026-12-06T16:12:40Z",
+        "generation": "35f3e66fe765471ebd362f19e1e22851",
+        "renewals": 0,
+        "worker": "mcp:omp-coding-agent:joe@joe-mac-mini.local:1664b40daa5d617d981e9e8e"
+      },
       "needs": [],
       "priority": "medium",
-      "status": "open",
+      "status": "active",
       "title": "Remove google-antigravity from the agent-execution skill's model tables"
     },
     "allowlist-reviewer-classification": {
