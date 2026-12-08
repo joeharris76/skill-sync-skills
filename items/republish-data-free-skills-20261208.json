@@ -1,0 +1,17 @@
+{
+  "acceptance": [
+    "No copy of the routing table or any google-antigravity entry remains in any mirror.",
+    "Each mirror PR merged through its gates."
+  ],
+  "description": "Pin the new commit in deployment/global/skill-sync.conf, apply to the global store, install harnesses.md, and refresh each repository mirror (BenchBox and others that carry the skills) through their normal PR flows. Guardrails: no weakening or bypass of status/review/hold rules; no new secrets; no stand-in or adjudication by an agent; commit as Joe Harris <joeharris76@gmail.com> with no agent trailers; explicit-path staging; never use Google/Antigravity/Gemini in any form.",
+  "sessions": [
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:1664b40daa5d617d981e9e8e",
+      "at": "2026-12-08T16:36:34Z",
+      "client": "omp-coding-agent",
+      "op": "create",
+      "op_id": "3788def604df42c6bb6760290d89dc92",
+      "session_id": "8c057821bc334d8597a3da7e1ccae8db"
+    }
+  ]
+}

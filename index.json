@@ -628,6 +628,15 @@
       "status": "open",
       "title": "Disable the user's omp rule files in replay sessions"
     },
+    "republish-data-free-skills-20261208": {
+      "claim": null,
+      "needs": [
+        "data-free-routing-20261208"
+      ],
+      "priority": "high",
+      "status": "open",
+      "title": "Republish the data-free skills once and refresh every mirror"
+    },
     "require-skillspector-check": {
       "claim": null,
       "needs": [
