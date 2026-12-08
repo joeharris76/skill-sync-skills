@@ -23,10 +23,3 @@ repos:
         language: system
         pass_filenames: false
         files: ^(skills/.*\.md|deployment/global/AGENTS\.md|tests/test_cited_references\.py)$
-      # Needs a local `omp`; the routing table is generated from its live config.
-      - id: routing-sync
-        name: agent-execution routing table matches the live OMP config
-        entry: python3 scripts/routing_sync.py check skills/shared-agent-execution/SKILL.md
-        language: system
-        pass_filenames: false
-        files: ^(skills/shared-agent-execution/SKILL\.md|scripts/routing_sync\.py)$

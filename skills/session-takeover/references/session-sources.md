@@ -39,7 +39,6 @@ Indexed sources are the `--source` values in `memex search --help`.
 
 | Harness | Resume form | Store |
 |---|---|---|
-| `agy` (Antigravity) | `agy --conversation=<uuid>` | `~/.gemini/antigravity-cli/brain/<uuid>/` and `~/.gemini/antigravity-cli/conversations/<uuid>.db` |
 | `claude` | `claude --resume <uuid>` | `~/.claude/projects/<flattened-cwd>/<uuid>.jsonl` |
 | `codex` | `codex resume <id>` | `~/.codex/sessions/<yyyy>/<mm>/<dd>/rollout-*-<uuid>.jsonl`, plus `~/.codex/session_index.jsonl` |
 | `muse` | `muse resume <uuid>` | `~/.local/share/muse/sessions/<yyyy>/<mm>/<dd>/<uuid>/session.jsonl` |
@@ -55,21 +54,6 @@ Indexed sources are the `--source` values in `memex search --help`.
 Claude flattens the cwd by replacing `/` and `.` with `-`
 (`/Users/u/Dev/my-repo` becomes `-Users-u-Dev-my-repo`); pi wraps the same
 string in `--…--`. Inside omp, `history://` also reads sessions.
-
-### agy specifics
-
-Use these paths when `memex` is not installed.
-
-```bash
-B=~/.gemini/antigravity-cli/brain/<uuid>
-ls "$B"                                   # artifacts the session wrote
-cat "$B/.system_generated/logs/transcript.jsonl"
-ls "$B/.system_generated/tasks/"          # delegated task logs
-```
-
-`transcript.jsonl` is the interaction log; `transcript_full.jsonl` adds more.
-Files the session authored sit at the brain root, and
-`<file>.metadata.json` beside each records its provenance.
 
 ## Liveness and containment checks
 

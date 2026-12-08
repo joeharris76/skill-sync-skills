@@ -95,6 +95,18 @@ cp deployment/global/AGENTS.md ~/.agents/AGENTS.md
 diff deployment/global/AGENTS.md ~/.agents/AGENTS.md
 ```
 
+`deployment/global/harnesses.md` is the source of the harness command, model
+ID, and effort reference the `agent-execution` skill points to. Its live copy
+is `~/.agents/harnesses.md`, deployed the same way:
+
+```bash
+cp deployment/global/harnesses.md ~/.agents/harnesses.md
+diff deployment/global/harnesses.md ~/.agents/harnesses.md
+```
+
+Only harnesses listed there may be launched. Role to model, effort, and
+fallbacks come from live OMP config, not from this repository.
+
 Edit the source here, never the live copy. `tests/test_cited_references.py`
 fails when this file, or any catalog skill, cites a skill file, skill name, or
 policy ID that does not exist.
@@ -188,8 +200,8 @@ wrapper, proving loader-owned content (`synced/`, `.system/`) survives apply
 and covering the mutation cases `verify` must reject. Standard library only.
 `tests/test_cited_references.py` checks that cited skill files, skill names,
 and policy IDs exist. `.github/workflows/verify-deployment.yml` runs the whole
-suite; the pre-commit hooks run the template test, the citation test, and the
-routing check for the files they cover:
+suite; the pre-commit hooks run the template test and the citation test for
+the files they cover:
 
 ```bash
 python3 -m unittest discover -s tests -v
