@@ -298,6 +298,13 @@
       "status": "open",
       "title": "Drop tidy-perms from consumer skill-sync configs at their next catalog pin bump"
     },
+    "data-free-routing-20261208": {
+      "claim": null,
+      "needs": [],
+      "priority": "high",
+      "status": "open",
+      "title": "Make agent-execution data-free and remove agy and Gemini from skills"
+    },
     "deploy-imported-skills": {
       "claim": null,
       "needs": [

@@ -1,0 +1,18 @@
+{
+  "acceptance": [
+    "grep -i 'gemini|agy|antigravity|gpt-|claude-[a-z]' under skills/ returns nothing (except generic agent names where unavoidable, justified).",
+    "Tests and pre-commit pass; skill-sync check passes.",
+    "Changing a role in OMP config changes dispatch with no skills commit (demonstrated)."
+  ],
+  "description": "Role to model/effort/fallback comes only from live OMP config (modelRoles, retry.fallbackChains). Harness commands move to deployment/global/harnesses.md, deployed to ~/.agents/harnesses.md by copy, with no skill release. Skills keep roles and procedure only, allow only listed harnesses, and fall back to native subagents when data is missing. Independence = fresh-context non-author session; family diversity only for user-requested panels. Remove agy and every Gemini reference under skills/ (harness section, session-takeover rows, targets: gemini, author name list); keep commit-identity hooks. Delete routing_sync.py, its test and hook. Owner chose to keep agy/gemini installed. Guardrails: no weakening or bypass of status/review/hold rules; no new secrets; no stand-in or adjudication by an agent; commit as Joe Harris <joeharris76@gmail.com> with no agent trailers; explicit-path staging; never use Google/Antigravity/Gemini in any form.",
+  "sessions": [
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:1664b40daa5d617d981e9e8e",
+      "at": "2026-12-08T16:36:31Z",
+      "client": "omp-coding-agent",
+      "op": "create",
+      "op_id": "a67612fd8742435491ffd286720e05b2",
+      "session_id": "8c057821bc334d8597a3da7e1ccae8db"
+    }
+  ]
+}
