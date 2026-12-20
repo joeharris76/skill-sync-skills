@@ -24,11 +24,21 @@ missing binary from flag drift.
 | `anthropic/claude-sonnet-5-5` | `claude` | `claude-sonnet-5-5` |
 | `anthropic/claude-haiku-5-5` | `claude` | `claude-haiku-5-5` |
 | `openai-codex/gpt-6-astra` | `codex` | `gpt-6-astra` |
+| `openai-codex/gpt-6.3-astra` | `codex` | `gpt-6.3-astra` |
 | `openai-codex/gpt-6.1-sol` | `codex` | `gpt-6.1-sol` |
+| `openai-codex/gpt-6.2-sol` | `codex` | `gpt-6.2-sol` |
 | `openai-codex/gpt-6-luna` | `codex` | `gpt-6-luna` |
 
 Other harnesses have separate catalogs; stripping a provider prefix does not
 make a valid ID. Never copy an OMP effort suffix into a non-OMP CLI model ID.
+
+Only the `codex` and `jcode` CLIs list the GPT models above (checked against
+`codex debug models`, `jcode model list`, `omp models ls openai-codex`). Every
+other non-OMP harness is unavailable for them: `claude` and `grok` serve only
+their own vendor catalogs, `muse` only contributor Muse models, and `pi` lists
+GPT models only under `openai`, which is not an `openai-codex` route. An OMP
+selector with no row here has no translation; do not derive one from a nearby
+ID or from a stripped provider prefix.
 
 ## Effort arguments
 
@@ -39,7 +49,7 @@ overrides it.
 | Harness | Effort argument | Supported values |
 |---|---|---|
 | `omp` | `--thinking "$EFFORT"` (a role alias already carries its effort) | `off`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `auto` (`auto` only here) |
-| `codex` | `-c model_reasoning_effort="$EFFORT"` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
+| `codex` | `-c model_reasoning_effort="$EFFORT"` | `low`, `medium`, `high`, `xhigh`, `max`, `ultra` (`gpt-6-luna`: no `ultra`; `gpt-6.3-astra` also lists `persistent`, which this policy does not select) |
 | `claude` | `--effort "$EFFORT"` | `low`, `medium`, `high`, `xhigh`, `max` |
 | `muse` | `--reasoning-effort "$EFFORT"` | `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max`, `ultra` |
 | `grok` | `--reasoning-effort "$EFFORT"` | `low`, `medium`, `high`, `xhigh` |
@@ -158,7 +168,7 @@ printf '%s\n' true
 - **codex**
   - Worker (Write): `codex exec -C "$WORKSPACE" --model "$MODEL" --sandbox workspace-write -c model_reasoning_effort="$EFFORT" "$PROMPT"`
   - Reviewer (Hard Read-Only): `codex exec -C "$WORKSPACE" --model "$MODEL" --sandbox read-only -c model_reasoning_effort="$EFFORT" "$PROMPT"`
-  - Known-good models: `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-luna`
+  - Known-good models: `gpt-6-astra`, `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6-luna`
 - **claude**
   - Worker (Write): `(cd "$WORKSPACE" && claude --print --model "$MODEL" --effort "$EFFORT" "$PROMPT")`
   - Reviewer (Hard Read-Only): `(cd "$WORKSPACE" && claude --print --tools Read,Grep,Glob --model "$MODEL" --effort "$EFFORT" "$PROMPT")`
@@ -191,7 +201,7 @@ printf '%s\n' true
 - **jcode**
   - Worker (Write): `jcode run -C "$WORKSPACE" --model "$MODEL" "$PROMPT"`
   - Reviewer (Hard Read-Only): `jcode run -C "$WORKSPACE" --disable-base-tools --tools read --model "$MODEL" "$PROMPT"`
-  - Known-good models: `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6-luna`, `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5`, `muse-spark-1.3-contributor`
+  - Known-good models: `gpt-6-astra`, `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6-luna`, `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5`, `muse-spark-1.3-contributor`
 - **goose**
   - Worker (Write): `(cd "$WORKSPACE" && goose run --text "$PROMPT" --no-session --provider "$PROVIDER" --model "$MODEL")`
   - Reviewer (Soft Read-Only): `(cd "$WORKSPACE" && goose review --prompt "$CRITERIA_FILE" --model "$MODEL")`
