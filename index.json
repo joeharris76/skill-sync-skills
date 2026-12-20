@@ -266,6 +266,13 @@
       "status": "open",
       "title": "Test the subagent-brief sentence when omp finds the global file by discovery"
     },
+    "catalog-astra-sol-20261220": {
+      "claim": null,
+      "needs": [],
+      "priority": "high",
+      "status": "open",
+      "title": "Verify external CLI translations for Astra and retained Sol"
+    },
     "code-first-claude-code-hook": {
       "claim": null,
       "needs": [

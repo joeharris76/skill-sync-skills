@@ -1,0 +1,18 @@
+{
+  "acceptance": [
+    "Confirm supported model IDs and effort options per CLI. Mark unsupported unavailable, no fabricated translation.",
+    "Check isolated role change without published skill change; verify deployment parity and preserve existing settings. Reconcile existing data-free and mirror acceptance before claiming closure."
+  ],
+  "context": "Owner choices, 20 Dec 2026: full A–D; latest stable compatible omp, never 19.4.9. Normal independent review, exact-head checks, no bypass or owner impersonation. Record checks and revision; stop on missing authority or evidence. No secrets or raw logs.",
+  "description": "Inspect deployment/global/harnesses.md and existing Skills #184. Keep model data outside skills.",
+  "sessions": [
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:566bbedecb5eac96308a0c39",
+      "at": "2026-12-20T18:33:42Z",
+      "client": "omp-coding-agent",
+      "op": "create",
+      "op_id": "85d2c317faf0493688d5399b3d5854ed",
+      "session_id": "9887a430dca3400bbd8df1de12b8350b"
+    }
+  ]
+}
