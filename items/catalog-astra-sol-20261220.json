@@ -3,6 +3,7 @@
     "Confirm supported model IDs and effort options per CLI. Mark unsupported unavailable, no fabricated translation.",
     "Check isolated role change without published skill change; verify deployment parity and preserve existing settings. Reconcile existing data-free and mirror acceptance before claiming closure."
   ],
+  "closing_note": "Skills #190 merged 0283bca18989. Installed codex debug models and jcode model list advertise Astra 6.3 and Sol 6.2. 17 targeted tests and both CI jobs green. Deployed only deployment/global/harnesses.md after prior-copy comparison and verified identical. Two isolated @smol runs returned ready=true, answered by openai-codex/gpt-6.2-sol then gpt-6.3-astra after only a role overlay change. No skill edits or republish. Separate historic mirror items retain their own gates.",
   "context": "Owner choices, 20 Dec 2026: full A–D; latest stable compatible omp, never 19.4.9. Normal independent review, exact-head checks, no bypass or owner impersonation. Record checks and revision; stop on missing authority or evidence. No secrets or raw logs.",
   "description": "Inspect deployment/global/harnesses.md and existing Skills #184. Keep model data outside skills.",
   "sessions": [
@@ -21,6 +22,15 @@
       "generation": "328ec2594915440a9c32b1acb6b8482e",
       "op": "take",
       "op_id": "388d2dfd7c344469bac1cd542ca2cf31",
+      "session_id": "9887a430dca3400bbd8df1de12b8350b"
+    },
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:566bbedecb5eac96308a0c39",
+      "at": "2026-12-20T18:42:55Z",
+      "client": "omp-coding-agent",
+      "generation": "328ec2594915440a9c32b1acb6b8482e",
+      "op": "finish",
+      "op_id": "631d0f6c249d46209947b0506352ff42",
       "session_id": "9887a430dca3400bbd8df1de12b8350b"
     }
   ]
