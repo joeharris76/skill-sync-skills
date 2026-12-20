@@ -4,6 +4,11 @@
     "Tests and pre-commit pass; skill-sync check passes.",
     "Changing a role in OMP config changes dispatch with no skills commit (demonstrated)."
   ],
+  "acceptance_met": [
+    "grep -i 'gemini|agy|antigravity|gpt-|claude-[a-z]' under skills/ returns nothing (except generic agent names where unavoidable, justified).",
+    "Changing a role in OMP config changes dispatch with no skills commit (demonstrated)."
+  ],
+  "context": "20 Dec: #190 catalog-only change. Only literal match under skills was --claude-path (CLI flag, not model). Isolated @smol dispatches answered by Sol 6.2 then Astra 6.3 with only the role changed. No republish.",
   "description": "Role to model/effort/fallback comes only from live OMP config (modelRoles, retry.fallbackChains). Harness commands move to deployment/global/harnesses.md, deployed to ~/.agents/harnesses.md by copy, with no skill release. Skills keep roles and procedure only, allow only listed harnesses, and fall back to native subagents when data is missing. Independence = fresh-context non-author session; family diversity only for user-requested panels. Remove agy and every Gemini reference under skills/ (harness section, session-takeover rows, targets: gemini, author name list); keep commit-identity hooks. Delete routing_sync.py, its test and hook. Owner chose to keep agy/gemini installed. Guardrails: no weakening or bypass of status/review/hold rules; no new secrets; no stand-in or adjudication by an agent; commit as Joe Harris <joeharris76@gmail.com> with no agent trailers; explicit-path staging; never use Google/Antigravity/Gemini in any form.",
   "sessions": [
     {
@@ -13,6 +18,14 @@
       "op": "create",
       "op_id": "a67612fd8742435491ffd286720e05b2",
       "session_id": "8c057821bc334d8597a3da7e1ccae8db"
+    },
+    {
+      "actor": "mcp:omp-coding-agent:joe@joe-mac-mini.local:566bbedecb5eac96308a0c39",
+      "at": "2026-12-20T18:42:58Z",
+      "client": "omp-coding-agent",
+      "op": "update",
+      "op_id": "a31a2e8f9e6740199237734b63654a38",
+      "session_id": "9887a430dca3400bbd8df1de12b8350b"
     }
   ]
 }
