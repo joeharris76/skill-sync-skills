@@ -20,8 +20,8 @@ missing binary from flag drift.
 | OMP selector | External harness | CLI model ID |
 |---|---|---|
 | `anthropic/claude-fable-5-2` | `claude` | `claude-fable-5-2` |
-| `anthropic/claude-opus-5-5` | `claude` | `claude-opus-5-5` |
-| `anthropic/claude-sonnet-5-5` | `claude` | `claude-sonnet-5-5` |
+| `anthropic/claude-opus-5-6` | `claude` | `claude-opus-5-6` |
+| `anthropic/claude-sonnet-5-6` | `claude` | `claude-sonnet-5-6` |
 | `anthropic/claude-haiku-5-5` | `claude` | `claude-haiku-5-5` |
 | `openai-codex/gpt-6-astra` | `codex` | `gpt-6-astra` |
 | `openai-codex/gpt-6.3-astra` | `codex` | `gpt-6.3-astra` |
@@ -172,7 +172,7 @@ printf '%s\n' true
 - **claude**
   - Worker (Write): `(cd "$WORKSPACE" && claude --print --model "$MODEL" --effort "$EFFORT" "$PROMPT")`
   - Reviewer (Hard Read-Only): `(cd "$WORKSPACE" && claude --print --tools Read,Grep,Glob --model "$MODEL" --effort "$EFFORT" "$PROMPT")`
-  - Known-good models: `claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`
+  - Known-good models: `claude-fable-5-2`, `claude-opus-5-6`, `claude-sonnet-5-6`
 - **grok**
   - Worker (Write): `grok --cwd "$WORKSPACE" --single "$PROMPT" --model "$MODEL" --reasoning-effort "$EFFORT"`
   - Reviewer (Soft Read-Only): `grok --cwd "$WORKSPACE" --single "$PROMPT" --model "$MODEL" --reasoning-effort "$EFFORT" --permission-mode plan`
@@ -202,6 +202,8 @@ printf '%s\n' true
   - Worker (Write): `jcode run -C "$WORKSPACE" --model "$MODEL" "$PROMPT"`
   - Reviewer (Hard Read-Only): `jcode run -C "$WORKSPACE" --disable-base-tools --tools read --model "$MODEL" "$PROMPT"`
   - Known-good models: `gpt-6-astra`, `gpt-6.3-astra`, `gpt-6.1-sol`, `gpt-6.2-sol`, `gpt-6-luna`, `claude-fable-5-1`, `claude-opus-5-5`, `claude-sonnet-5-5`, `muse-spark-1.3-contributor`
+  - `jcode model list` does not offer Claude 5.6 yet, so its 5.5 entries stay.
+    Use the `claude` harness for `claude-opus-5-6` and `claude-sonnet-5-6`.
 - **goose**
   - Worker (Write): `(cd "$WORKSPACE" && goose run --text "$PROMPT" --no-session --provider "$PROVIDER" --model "$MODEL")`
   - Reviewer (Soft Read-Only): `(cd "$WORKSPACE" && goose review --prompt "$CRITERIA_FILE" --model "$MODEL")`
