@@ -46,10 +46,13 @@ from scenarios3_trigger import SCENARIOS3_TRIGGER  # noqa: E402
 from scenarios3_rp import SCENARIOS3_RP  # noqa: E402
 from scenarios3_cf import SCENARIOS3_CF  # noqa: E402
 from scenarios3_td import SCENARIOS3_TD  # noqa: E402
+from workflow_actions import ACTION_SCENARIOS  # noqa: E402
+from workflow_reconcile import RECONCILE_SCENARIOS  # noqa: E402
 import judge  # noqa: E402
 from stats import compare, fisher, rule_decision  # noqa: E402
 
-SCENARIOS = PILOT_SCENARIOS + SCENARIOS2 + SCENARIOS3_TRIGGER + SCENARIOS3_RP + SCENARIOS3_CF + SCENARIOS3_TD
+ABLATIONS = PILOT_SCENARIOS + SCENARIOS2 + SCENARIOS3_TRIGGER + SCENARIOS3_RP + SCENARIOS3_CF + SCENARIOS3_TD
+SCENARIOS = ABLATIONS + ACTION_SCENARIOS + RECONCILE_SCENARIOS
 
 
 class LedgerFull(RuntimeError):
@@ -1001,7 +1004,8 @@ def main() -> None:
     cache = SANDBOX_ROOT / "cache"
     prepare_sandbox_root()
     # Calibration-only arms carry text written to make failures likely; they never enter a scored folder.
-    jobs = [(s, a, rep) for s in SCENARIOS if not args.scenario or s["id"] in args.scenario
+    selected = [s for s in SCENARIOS if s["id"] in args.scenario] if args.scenario else ABLATIONS
+    jobs = [(s, a, rep) for s in selected
             for a in s["arms"] if (not args.arm or a["name"] in args.arm) and (args.smoke or not a.get("calibration_only"))
             for rep in range(args.reps)]
     for s in {s["id"]: s for s, _, _ in jobs}.values():
